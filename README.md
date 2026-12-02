@@ -1,4 +1,3 @@
-````markdown
 # 🌌 Arch Linux Dotfiles
 
 [![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org/)
@@ -556,6 +555,3 @@ If something is no longer used, remove it.
 ## 📜 License
 
 This configuration is provided for personal use and experimentation.
-
-```
-```
