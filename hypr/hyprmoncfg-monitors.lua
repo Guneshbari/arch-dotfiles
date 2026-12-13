@@ -14,7 +14,7 @@ hl.monitor({
   output = "desc:AU Optronics 0xD7A7",
   mode = "1920x1200@165.00",
   position = "0x0",
-  scale = 1,
+  scale = 1.25,
   vrr = 0,
   sdr_min_luminance = 0.2,
   sdr_max_luminance = 80,

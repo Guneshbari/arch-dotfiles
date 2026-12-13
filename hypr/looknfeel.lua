@@ -59,7 +59,7 @@ o.window("(org.omarchy.btop|org.omarchy.terminal|TUI.float)", {
     size = { 1000, 680 },
 })
 
--- Sizing for the About fastfetch window
+-- Sizing for the About window
 o.window("org.omarchy.about", { size = { 1080, 640 } })
 
 -- Opt another application in to Omarchy's standard transparency.

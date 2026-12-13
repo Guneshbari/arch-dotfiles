@@ -25,8 +25,6 @@ The repository intentionally keeps package manifests minimal. Packages are added
 - [Tmux](#-tmux)
 - [Zsh](#-zsh)
 - [Starship](#-starship)
-- [Fastfetch](#-fastfetch)
-- [Packages](#-packages)
 - [Installation](#-installation)
 - [Philosophy](#-philosophy)
 
@@ -44,7 +42,6 @@ The configuration is intentionally modular:
 | **Tmux** | Terminal multiplexer |
 | **Zsh** | Interactive shell |
 | **Starship** | Shell prompt |
-| **Fastfetch** | System information fetcher with Predator emblem |
 | **lazy.nvim** | Neovim plugin manager |
 | **Catppuccin Mocha** | Visual theme |
 
@@ -58,11 +55,6 @@ Instead, this repository contains the configuration that is worth version contro
 
 ```text
 .
-├── fastfetch/
-│   ├── config.jsonc
-│   ├── predator.txt
-│   └── predator3d.py
-│
 ├── hypr/
 │   ├── autostart.lua
 │   ├── bindings.lua
@@ -82,16 +74,14 @@ Instead, this repository contains the configuration that is worth version contro
 │           ├── set.lua
 │           └── plugins/
 │
-├── packages/
-│   ├── arch-packages.txt
-│   └── aur-packages.txt
-│
 ├── starship/
 │   └── starship.toml
 │
 ├── tmux/
 │   ├── .tmux.conf
-│   └── which-key.json
+│   ├── which-key.json
+│   └── bin/
+│       └── tmux-launcher
 │
 ├── zsh/
 │   └── .zshrc
@@ -189,7 +179,9 @@ Tmux provides the terminal workspace layer.
 ```text
 tmux/
 ├── .tmux.conf
-└── which-key.json
+├── which-key.json
+└── bin/
+    └── tmux-launcher
 ```
 
 The configuration includes:
@@ -215,41 +207,13 @@ zsh/.zshrc
 
 Current setup includes:
 
-* Oh-My-Zsh
-* `git` plugin
-* `zsh-autosuggestions`
-* `zsh-syntax-highlighting`
+* `omarchy-zsh` shell defaults (`zoptions`, `envs`, `aliases`, `functions`, `inits`)
 * Neovim as `$EDITOR`
 * Starship prompt
-* NVM
-* Automatic `.nvmrc` handling
-* Local binary path
-* `newnode` project helper
-
-### `.nvmrc` Handling
-
-Entering a directory containing an `.nvmrc` automatically triggers:
-
-```bash
-nvm use
-```
-
-This keeps Node.js versions aligned with individual projects.
-
-### Node Project Helper
-
-The `newnode` helper creates a Node.js TypeScript project from the local template:
-
-```bash
-newnode <project-name>
-```
-
-It then:
-
-1. Enters the project directory
-2. Selects the appropriate Node.js version
-3. Installs dependencies with pnpm
-4. Initializes a Git repository
+* `mise` tool/version manager (including `.nvmrc` support)
+* `zoxide` & `fzf` integration
+* Local binary path (`~/.local/bin`)
+* Local overrides via `~/.zshrc.local`
 
 ---
 
@@ -279,74 +243,9 @@ The configuration is designed to provide useful information without overwhelming
 
 ---
 
-## 🏎️ Fastfetch
-
-Fastfetch displays system information along with a custom Acer Predator emblem.
-
-```text
-fastfetch/
-├── config.jsonc
-├── predator.txt
-└── predator3d.py
-```
-
-The configuration includes:
-
-* Custom bilateral-symmetric half-block **Predator emblem** in signature cyan accent
-* Structured **Hardware**, **Software**, and **Age / Uptime / Update** modules
-* Integration with Omarchy theme and package version utilities
-
----
-
-## 📦 Packages
-
-Package manifests are intentionally minimal.
-
-```text
-packages/
-├── arch-packages.txt
-└── aur-packages.txt
-```
-
-They currently act as **personal package manifests**, not a complete dump of the installed system.
-
-This is intentional.
-
-Omarchy already provides a substantial base environment. Packages are added to these files only when they become intentional, permanent parts of this dotfiles setup.
-
-### Official Repository Packages
-
-```text
-packages/arch-packages.txt
-```
-
-This file is reserved for packages from the official Arch repositories that are intentionally part of the personal setup.
-
-### AUR Packages
-
-```text
-packages/aur-packages.txt
-```
-
-This file is reserved for AUR packages that are intentionally part of the personal setup.
-
-### Adding a Package
-
-When a new tool becomes a permanent part of the environment, add it to the appropriate manifest.
-
-Do not add packages simply because they happen to be installed as dependencies or because they were installed by Omarchy.
-
----
-
 ## 🔗 Configuration Symlinks
 
 The repository is designed to be linked into the standard configuration locations.
-
-### Fastfetch
-
-```bash
-ln -sfn ~/dotfiles/fastfetch ~/.config/fastfetch
-```
 
 ### Hyprland
 
@@ -372,6 +271,8 @@ ln -sfn ~/dotfiles/starship/starship.toml ~/.config/starship.toml
 ln -sfn ~/dotfiles/tmux/.tmux.conf ~/.tmux.conf
 mkdir -p ~/.config/tmux
 ln -sfn ~/dotfiles/tmux/which-key.json ~/.config/tmux/which-key.json
+mkdir -p ~/.local/bin
+ln -sfn ~/dotfiles/tmux/bin/tmux-launcher ~/.local/bin/tmux-launcher
 ```
 
 ### Zsh
@@ -402,7 +303,6 @@ mkdir -p ~/.config
 ### 3. Create Symlinks
 
 ```bash
-ln -sfn ~/dotfiles/fastfetch ~/.config/fastfetch
 ln -sfn ~/dotfiles/hypr ~/.config/hypr
 ln -sfn ~/dotfiles/nvim ~/.config/nvim
 ln -sfn ~/dotfiles/starship/starship.toml ~/.config/starship.toml
@@ -411,6 +311,9 @@ ln -sfn ~/dotfiles/tmux/.tmux.conf ~/.tmux.conf
 
 mkdir -p ~/.config/tmux
 ln -sfn ~/dotfiles/tmux/which-key.json ~/.config/tmux/which-key.json
+
+mkdir -p ~/.local/bin
+ln -sfn ~/dotfiles/tmux/bin/tmux-launcher ~/.local/bin/tmux-launcher
 
 ln -sfn ~/dotfiles/zsh/.zshrc ~/.zshrc
 ```
@@ -436,7 +339,6 @@ nvim
 After linking the configuration, verify the important paths:
 
 ```bash
-ls -ld ~/.config/fastfetch
 ls -ld ~/.config/hypr
 ls -ld ~/.config/nvim
 ls -l ~/.config/starship.toml

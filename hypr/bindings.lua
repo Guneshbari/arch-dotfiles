@@ -6,11 +6,6 @@ hl.unbind("SUPER + ALT + RETURN")
 o.bind("SUPER + ALT + RETURN", "Herdr", { omarchy = "terminal-herdr" })
 hl.unbind("SUPER + SHIFT + RETURN")
 
--- Browser
-o.bind("SUPER + B", "Browser", "zen-browser")
-
--- Private Browser
-
 -- Browser (NVIDIA RTX 4050)
 hl.unbind("SUPER + B")
 o.bind("SUPER + B", "Browser (NVIDIA)", "prime-run /usr/bin/zen-browser")
