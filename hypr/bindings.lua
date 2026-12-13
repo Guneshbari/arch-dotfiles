@@ -18,6 +18,9 @@ o.bind("SUPER + SHIFT + B", "Private Browser (NVIDIA)", "prime-run /usr/bin/zen-
 -- btop
 o.bind("SUPER + SHIFT + T", "btop", { tui = "btop" })
 
+-- Docker (lazydocker)
+o.bind("SUPER + SHIFT + D", "Docker", { tui = "omarchy-launch-docker-tui" })
+
 -- Network Manager (community.network)
 hl.unbind("SUPER + CTRL + W")
 o.bind("SUPER + CTRL + W", "Network", "omarchy-shell shell toggle community.network")
