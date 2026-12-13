@@ -81,7 +81,8 @@ Instead, this repository contains the configuration that is worth version contro
 │   ├── .tmux.conf
 │   ├── which-key.json
 │   └── bin/
-│       └── tmux-launcher
+│       ├── tmux-launcher
+│       └── tmux-sessionizer
 │
 ├── zsh/
 │   └── .zshrc
@@ -181,7 +182,8 @@ tmux/
 ├── .tmux.conf
 ├── which-key.json
 └── bin/
-    └── tmux-launcher
+    ├── tmux-launcher
+    └── tmux-sessionizer
 ```
 
 The configuration includes:
@@ -273,6 +275,7 @@ mkdir -p ~/.config/tmux
 ln -sfn ~/dotfiles/tmux/which-key.json ~/.config/tmux/which-key.json
 mkdir -p ~/.local/bin
 ln -sfn ~/dotfiles/tmux/bin/tmux-launcher ~/.local/bin/tmux-launcher
+ln -sfn ~/dotfiles/tmux/bin/tmux-sessionizer ~/.local/bin/tmux-sessionizer
 ```
 
 ### Zsh
@@ -314,6 +317,7 @@ ln -sfn ~/dotfiles/tmux/which-key.json ~/.config/tmux/which-key.json
 
 mkdir -p ~/.local/bin
 ln -sfn ~/dotfiles/tmux/bin/tmux-launcher ~/.local/bin/tmux-launcher
+ln -sfn ~/dotfiles/tmux/bin/tmux-sessionizer ~/.local/bin/tmux-sessionizer
 
 ln -sfn ~/dotfiles/zsh/.zshrc ~/.zshrc
 ```

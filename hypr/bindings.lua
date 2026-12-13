@@ -1,10 +1,11 @@
 -- Keep only your personal keybinding overrides here. Add new bindings or
 -- unbind defaults before replacing them.
 
--- Herdr
+-- Herdr & Tmux
 hl.unbind("SUPER + ALT + RETURN")
 o.bind("SUPER + ALT + RETURN", "Herdr", { omarchy = "terminal-herdr" })
 hl.unbind("SUPER + SHIFT + RETURN")
+o.bind("SUPER + SHIFT + RETURN", "Tmux launcher", "xdg-terminal-exec -e tmux-launcher")
 
 -- Browser (NVIDIA RTX 4050)
 hl.unbind("SUPER + B")

@@ -62,6 +62,9 @@ o.window("(org.omarchy.btop|org.omarchy.terminal|TUI.float)", {
 -- Sizing for the About window
 o.window("org.omarchy.about", { size = { 1080, 640 } })
 
+-- Prevent idle/screen lock while any window is fullscreen
+o.window(".*", { idle_inhibit = "fullscreen" })
+
 -- Opt another application in to Omarchy's standard transparency.
 -- Find its class with: hyprctl clients
 -- o.transparent_window("my-app")

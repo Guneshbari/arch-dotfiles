@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -eq 1 ]]; then
+    selected="$1"
+else
+    selected=$(
+        {
+            command -v zoxide >/dev/null 2>&1 && zoxide query -l || true
+            fd --type d --max-depth 2 --exclude .git . "$HOME/Work" "$HOME/Projects" 2>/dev/null || true
+        } | awk '!seen[$0]++' | fzf --prompt="Session > " --height=100% --reverse
+    )
+fi
+
+[[ -z "${selected:-}" ]] && exit 0
+
+selected_name=$(basename "$selected" | tr '. ' '__')
+tmux_running=$(pgrep tmux || true)
+
+if [[ -z "${TMUX:-}" ]] && [[ -z "$tmux_running" ]]; then
+    exec tmux new-session -s "$selected_name" -c "$selected"
+fi
+
+if ! tmux has-session -t="$selected_name" 2>/dev/null; then
+    tmux new-session -ds "$selected_name" -c "$selected"
+fi
+
+if [[ -n "${TMUX:-}" ]]; then
+    tmux switch-client -t "$selected_name"
+else
+    exec tmux attach-session -t "$selected_name"
+fi
