@@ -15,9 +15,6 @@ o.bind("SUPER + B", "Browser (NVIDIA)", "prime-run /usr/bin/zen-browser")
 hl.unbind("SUPER + SHIFT + B")
 o.bind("SUPER + SHIFT + B", "Private Browser (NVIDIA)", "prime-run /usr/bin/zen-browser --private-window")
 
--- btop
-o.bind("SUPER + SHIFT + T", "btop", { tui = "btop" })
-
 -- Docker (lazydocker)
 o.bind("SUPER + SHIFT + D", "Docker", { tui = "omarchy-launch-docker-tui" })
 

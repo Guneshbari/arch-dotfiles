@@ -252,36 +252,36 @@ The repository is designed to be linked into the standard configuration location
 ### Hyprland
 
 ```bash
-ln -sfn ~/dotfiles/hypr ~/.config/hypr
+ln -sfn ~/Dotfiles/hypr ~/.config/hypr
 ```
 
 ### Neovim
 
 ```bash
-ln -sfn ~/dotfiles/nvim ~/.config/nvim
+ln -sfn ~/Dotfiles/nvim ~/.config/nvim
 ```
 
 ### Starship
 
 ```bash
-ln -sfn ~/dotfiles/starship/starship.toml ~/.config/starship.toml
+ln -sfn ~/Dotfiles/starship/starship.toml ~/.config/starship.toml
 ```
 
 ### Tmux
 
 ```bash
-ln -sfn ~/dotfiles/tmux/.tmux.conf ~/.tmux.conf
+ln -sfn ~/Dotfiles/tmux/.tmux.conf ~/.tmux.conf
 mkdir -p ~/.config/tmux
-ln -sfn ~/dotfiles/tmux/which-key.json ~/.config/tmux/which-key.json
+ln -sfn ~/Dotfiles/tmux/which-key.json ~/.config/tmux/which-key.json
 mkdir -p ~/.local/bin
-ln -sfn ~/dotfiles/tmux/bin/tmux-launcher ~/.local/bin/tmux-launcher
-ln -sfn ~/dotfiles/tmux/bin/tmux-sessionizer ~/.local/bin/tmux-sessionizer
+ln -sfn ~/Dotfiles/tmux/bin/tmux-launcher ~/.local/bin/tmux-launcher
+ln -sfn ~/Dotfiles/tmux/bin/tmux-sessionizer ~/.local/bin/tmux-sessionizer
 ```
 
 ### Zsh
 
 ```bash
-ln -sfn ~/dotfiles/zsh/.zshrc ~/.zshrc
+ln -sfn ~/Dotfiles/zsh/.zshrc ~/.zshrc
 ```
 
 ---
@@ -293,8 +293,8 @@ This repository assumes a fresh **Arch Linux / Omarchy** installation.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Guneshbari/arch-dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone https://github.com/Guneshbari/arch-dotfiles.git ~/Dotfiles
+cd ~/Dotfiles
 ```
 
 ### 2. Create Configuration Directory
@@ -306,20 +306,20 @@ mkdir -p ~/.config
 ### 3. Create Symlinks
 
 ```bash
-ln -sfn ~/dotfiles/hypr ~/.config/hypr
-ln -sfn ~/dotfiles/nvim ~/.config/nvim
-ln -sfn ~/dotfiles/starship/starship.toml ~/.config/starship.toml
+ln -sfn ~/Dotfiles/hypr ~/.config/hypr
+ln -sfn ~/Dotfiles/nvim ~/.config/nvim
+ln -sfn ~/Dotfiles/starship/starship.toml ~/.config/starship.toml
 
-ln -sfn ~/dotfiles/tmux/.tmux.conf ~/.tmux.conf
+ln -sfn ~/Dotfiles/tmux/.tmux.conf ~/.tmux.conf
 
 mkdir -p ~/.config/tmux
-ln -sfn ~/dotfiles/tmux/which-key.json ~/.config/tmux/which-key.json
+ln -sfn ~/Dotfiles/tmux/which-key.json ~/.config/tmux/which-key.json
 
 mkdir -p ~/.local/bin
-ln -sfn ~/dotfiles/tmux/bin/tmux-launcher ~/.local/bin/tmux-launcher
-ln -sfn ~/dotfiles/tmux/bin/tmux-sessionizer ~/.local/bin/tmux-sessionizer
+ln -sfn ~/Dotfiles/tmux/bin/tmux-launcher ~/.local/bin/tmux-launcher
+ln -sfn ~/Dotfiles/tmux/bin/tmux-sessionizer ~/.local/bin/tmux-sessionizer
 
-ln -sfn ~/dotfiles/zsh/.zshrc ~/.zshrc
+ln -sfn ~/Dotfiles/zsh/.zshrc ~/.zshrc
 ```
 
 ### 4. Restart Zsh
@@ -354,13 +354,13 @@ ls -l ~/.zshrc
 All should point into:
 
 ```text
-~/dotfiles/
+~/Dotfiles/
 ```
 
 ### Check Neovim
 
 ```bash
-XDG_CONFIG_HOME=~/dotfiles nvim --headless "+qa"
+XDG_CONFIG_HOME=~/Dotfiles nvim --headless "+qa"
 ```
 
 ### Check Starship
